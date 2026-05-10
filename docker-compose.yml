@@ -1,0 +1,12 @@
+services:
+  jeopardy:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/app/data:ro
+      - ./public:/app/public:ro
+      - ./state:/app/state
+    environment:
+      - PORT=3000
+      - STATE_DIR=/app/state

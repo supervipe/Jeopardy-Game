@@ -1,0 +1,129 @@
+{
+  "title": "Gayme Show",
+  "rounds": [
+    {
+      "id": "round-1",
+      "name": "Round 1",
+      "multiplier": 1,
+      "categories": [
+        {
+          "id": "space",
+          "name": "Space",
+          "cards": [
+            { "id": "space-200", "points": 200, "hint": "This planet is known as the Red Planet.", "answer": "Mars" },
+            { "id": "space-400", "points": 400, "hint": "This force keeps planets in orbit around the Sun.", "answer": "Gravity" },
+            { "id": "space-600", "points": 600, "hint": "This galaxy is home to our solar system.", "answer": "The Milky Way" },
+            { "id": "space-800", "points": 800, "hint": "This moon of Saturn has lakes of liquid methane.", "answer": "Titan" },
+            { "id": "space-1000", "points": 1000, "hint": "This boundary marks the point where light cannot escape a black hole.", "answer": "The event horizon" }
+          ]
+        },
+        {
+          "id": "movies",
+          "name": "Movies",
+          "cards": [
+            { "id": "movies-200", "points": 200, "hint": "This film features a yellow brick road.", "answer": "The Wizard of Oz" },
+            { "id": "movies-400", "points": 400, "hint": "This superhero says, 'With great power comes great responsibility.'", "answer": "Spider-Man" },
+            { "id": "movies-600", "points": 600, "hint": "This 1997 movie ends with Rose on a floating door after a ship sinks.", "answer": "Titanic" },
+            { "id": "movies-800", "points": 800, "hint": "This director made Jaws, E.T., and Jurassic Park.", "answer": "Steven Spielberg" },
+            { "id": "movies-1000", "points": 1000, "hint": "This 1968 sci-fi film features the computer HAL 9000.", "answer": "2001: A Space Odyssey" }
+          ]
+        },
+        {
+          "id": "history",
+          "name": "History",
+          "cards": [
+            { "id": "history-200", "points": 200, "hint": "This document began with 'We the People.'", "answer": "The United States Constitution" },
+            { "id": "history-400", "points": 400, "hint": "This ancient civilization built the pyramids at Giza.", "answer": "Ancient Egypt" },
+            { "id": "history-600", "points": 600, "hint": "This wall divided a German city until 1989.", "answer": "The Berlin Wall" },
+            { "id": "history-800", "points": 800, "hint": "This empire was ruled by Julius Caesar and Augustus.", "answer": "The Roman Empire" },
+            { "id": "history-1000", "points": 1000, "hint": "This 1215 English charter limited royal power.", "answer": "Magna Carta" }
+          ]
+        },
+        {
+          "id": "science",
+          "name": "Science",
+          "cards": [
+            { "id": "science-200", "points": 200, "hint": "This gas is needed by humans to breathe.", "answer": "Oxygen" },
+            { "id": "science-400", "points": 400, "hint": "This part of a plant makes food using sunlight.", "answer": "Leaves" },
+            { "id": "science-600", "points": 600, "hint": "This is the chemical symbol for gold.", "answer": "Au" },
+            { "id": "science-800", "points": 800, "hint": "This scientist developed the theory of relativity.", "answer": "Albert Einstein" },
+            { "id": "science-1000", "points": 1000, "hint": "This subatomic particle has a negative electric charge.", "answer": "Electron" }
+          ]
+        },
+        {
+          "id": "music",
+          "name": "Namorado",
+          "cards": [
+            { "id": "music-200", "points": 200, "hint": "A pessoa que eu mais amo e quero muito dar uns beijos", "answer": "Otavio" },
+            { "id": "music-400", "points": 400, "hint": "O local que te beijei pela primeira vez", "answer": "Meu quarto" },
+            { "id": "music-600", "points": 600, "hint": "O primeiro presente que te dei", "answer": "Orelhas de Gato" },
+            { "id": "music-800", "points": 800, "hint": "O presente que seu namorado mais chorou recebendo", "answer": "A musica" },
+            { "id": "music-1000", "points": 1000, "hint": "O que eu mais admiro em você fisicamente", "answer": "Teu olhar" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "round-2",
+      "name": "Round 2",
+      "multiplier": 2,
+      "categories": [
+        {
+          "id": "geography",
+          "name": "Geography",
+          "cards": [
+            { "id": "geography-400", "points": 400, "hint": "This is the largest ocean on Earth.", "answer": "The Pacific Ocean" },
+            { "id": "geography-800", "points": 800, "hint": "This country has the cities Kyoto, Osaka, and Tokyo.", "answer": "Japan" },
+            { "id": "geography-1200", "points": 1200, "hint": "This river is commonly considered the longest in the world.", "answer": "The Nile River" },
+            { "id": "geography-1600", "points": 1600, "hint": "This mountain range separates Europe and Asia.", "answer": "The Ural Mountains" },
+            { "id": "geography-2000", "points": 2000, "hint": "This landlocked country contains the ancient city of Timbuktu.", "answer": "Mali" }
+          ]
+        },
+        {
+          "id": "books",
+          "name": "Books",
+          "cards": [
+            { "id": "books-400", "points": 400, "hint": "This young wizard attends Hogwarts.", "answer": "Harry Potter" },
+            { "id": "books-800", "points": 800, "hint": "This novel begins with a hobbit receiving a mysterious ring.", "answer": "The Fellowship of the Ring" },
+            { "id": "books-1200", "points": 1200, "hint": "This dystopian novel features Big Brother.", "answer": "1984" },
+            { "id": "books-1600", "points": 1600, "hint": "This author wrote Pride and Prejudice.", "answer": "Jane Austen" },
+            { "id": "books-2000", "points": 2000, "hint": "This Cervantes character attacks windmills.", "answer": "Don Quixote" }
+          ]
+        },
+        {
+          "id": "sports",
+          "name": "Sports",
+          "cards": [
+            { "id": "sports-400", "points": 400, "hint": "This sport uses a puck and ice skates.", "answer": "Hockey" },
+            { "id": "sports-800", "points": 800, "hint": "This tournament awards a green jacket.", "answer": "The Masters" },
+            { "id": "sports-1200", "points": 1200, "hint": "This country hosted the 2016 Summer Olympics.", "answer": "Brazil" },
+            { "id": "sports-1600", "points": 1600, "hint": "This boxing legend was born Cassius Clay.", "answer": "Muhammad Ali" },
+            { "id": "sports-2000", "points": 2000, "hint": "This term means three goals by one player in a game.", "answer": "Hat trick" }
+          ]
+        },
+        {
+          "id": "food",
+          "name": "Food",
+          "cards": [
+            { "id": "food-400", "points": 400, "hint": "This fruit keeps doctors away, according to a saying.", "answer": "Apple" },
+            { "id": "food-800", "points": 800, "hint": "This Italian dish is made from sheets of pasta, sauce, and cheese.", "answer": "Lasagna" },
+            { "id": "food-1200", "points": 1200, "hint": "This spice gives yellow color to many curries.", "answer": "Turmeric" },
+            { "id": "food-1600", "points": 1600, "hint": "This Japanese dish is vinegared rice often served with raw fish.", "answer": "Sushi" },
+            { "id": "food-2000", "points": 2000, "hint": "This French mother sauce is made from butter, flour, and milk.", "answer": "Bechamel" }
+          ]
+        },
+        {
+          "id": "technology",
+          "name": "Technology",
+          "cards": [
+            { "id": "technology-400", "points": 400, "hint": "This device lets a computer connect to Wi-Fi.", "answer": "Wireless adapter" },
+            { "id": "technology-800", "points": 800, "hint": "This language is used with HTML and CSS to make web pages interactive.", "answer": "JavaScript" },
+            { "id": "technology-1200", "points": 1200, "hint": "This company created the iPhone.", "answer": "Apple" },
+            { "id": "technology-1600", "points": 1600, "hint": "This term describes storing and accessing data over the internet.", "answer": "Cloud computing" },
+            { "id": "technology-2000", "points": 2000, "hint": "This number system uses only 0 and 1.", "answer": "Binary" }
+          ]
+        }
+      ]
+    }
+  ]
+}
