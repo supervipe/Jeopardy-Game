@@ -1,5 +1,12 @@
 {
   "title": "Gayme Show",
+  "finalJeopardy": {
+    "id": "final-jeopardy",
+    "name": "Final Jeopardy",
+    "category": "Nintendo",
+    "hint": "Esse portátil da Nintendo criou uma geração inteira de crianças que acreditava sinceramente que assoprar tecnologia fazia ela funcionar melhor",
+    "answer": "Game Boy"
+  },
   "rounds": [
     {
       "id": "round-1",
@@ -7,58 +14,57 @@
       "multiplier": 1,
       "categories": [
         {
-          "id": "space",
-          "name": "Space",
+          "id": "history",
+          "name": "História",
           "cards": [
-            { "id": "space-200", "points": 200, "hint": "This planet is known as the Red Planet.", "answer": "Mars" },
-            { "id": "space-400", "points": 400, "hint": "This force keeps planets in orbit around the Sun.", "answer": "Gravity" },
-            { "id": "space-600", "points": 600, "hint": "This galaxy is home to our solar system.", "answer": "The Milky Way" },
-            { "id": "space-800", "points": 800, "hint": "This moon of Saturn has lakes of liquid methane.", "answer": "Titan" },
-            { "id": "space-1000", "points": 1000, "hint": "This boundary marks the point where light cannot escape a black hole.", "answer": "The event horizon" }
-          ]
+            { "id": "history-200", "points": 200, "hint": "Essa muralha gigantesca foi construída ao longo de séculos e é um dos maiores símbolos históricos da Ásia", "answer": "A muralha da China" },
+            { "id": "history-400", "points": 400, "hint": "Esse aplicativo foi banido e desbanido tantas vezes em debates políticos que virou quase um evento histórico moderno", "answer": "TikTok" },
+            { "id": "history-600", "points": 600, "hint": "Essa antiga civilização conquistou metade do mundo conhecido, construiu estradas gigantescas, criou aquedutos impressionantes… e mesmo assim um dos maiores legados modernos é a piada de que homens pensam nela todo dia", "answer": "Império Romano" },
+            { "id": "history-800", "points": 800, "hint": "Essa rainha egípcia falava vários idiomas e teve alianças históricas com Júlio César e Marco Antônio", "answer": "Cleópatra" },
+            { "id": "history-1000", "points": 1000, "hint": "Esse líder fez a internet inteira agir como se estivesse assistindo ao episódio final de uma série política depois que circularam notícias e memes dizendo que o Trump basicamente fez um “Uber Black militar” pra buscar ele", "answer": "Nicolás Maduro" }          ]
         },
         {
           "id": "movies",
-          "name": "Movies",
+          "name": "Filmes Clássicos",
           "cards": [
-            { "id": "movies-200", "points": 200, "hint": "This film features a yellow brick road.", "answer": "The Wizard of Oz" },
-            { "id": "movies-400", "points": 400, "hint": "This superhero says, 'With great power comes great responsibility.'", "answer": "Spider-Man" },
-            { "id": "movies-600", "points": 600, "hint": "This 1997 movie ends with Rose on a floating door after a ship sinks.", "answer": "Titanic" },
-            { "id": "movies-800", "points": 800, "hint": "This director made Jaws, E.T., and Jurassic Park.", "answer": "Steven Spielberg" },
-            { "id": "movies-1000", "points": 1000, "hint": "This 1968 sci-fi film features the computer HAL 9000.", "answer": "2001: A Space Odyssey" }
+            { "id": "movies-200", "points": 200, "hint": "Dois agentes do FBI se disfarçam de socialites loiras e acabam criando um dos filmes mais citados da internet brasileira", "answer": "As Branquelas" },
+            { "id": "movies-400", "points": 400, "hint": "“As quartas usamos rosa.” Qual é esse clássico adolescente?", "answer": "Meninas Malvadas" },
+            { "id": "movies-600", "points": 600, "hint": "Esse filme convenceu uma geração inteira que entrar no teatro da escola automaticamente faria todo mundo começar uma coreografia sincronizada", "answer": "High School Musical" },
+            { "id": "movies-800", "points": 800, "hint": "O primeiro filme dessa franquia teve um filtro azul tão marcante que virou meme visual instantaneamente na internet", "answer": "Crepúsculo" },
+            { "id": "movies-1000", "points": 1000, "hint": "Esse filme infantil tem piadas tão de adulto que metade das pessoas só percebeu depois de crescer e ele ganhou o primeiro Oscar já criado para Melhor Animação", "answer": "Shrek" }
           ]
         },
         {
-          "id": "history",
-          "name": "History",
+          "id": "memes",
+          "name": "Memes",
           "cards": [
-            { "id": "history-200", "points": 200, "hint": "This document began with 'We the People.'", "answer": "The United States Constitution" },
-            { "id": "history-400", "points": 400, "hint": "This ancient civilization built the pyramids at Giza.", "answer": "Ancient Egypt" },
-            { "id": "history-600", "points": 600, "hint": "This wall divided a German city until 1989.", "answer": "The Berlin Wall" },
-            { "id": "history-800", "points": 800, "hint": "This empire was ruled by Julius Caesar and Augustus.", "answer": "The Roman Empire" },
-            { "id": "history-1000", "points": 1000, "hint": "This 1215 English charter limited royal power.", "answer": "Magna Carta" }
+            { "id": "memes-200", "points": 200, "hint": "O número mais famoso do ano passado e infelizmente ainda dessse ano", "answer": "67" },
+            { "id": "memes-400", "points": 400, "hint": "Essa gameplay virou ferramenta oficial da humanidade pra conseguir prestar atenção em vídeos longos no TikTok", "answer": "Subway Surfers" },
+            { "id": "memes-600", "points": 600, "hint": "Esse termo recente começou a ser usado quando alguém consegue parecer absurdamente frio, lendário ou cinematográfico mesmo fazendo a coisa mais idiota possível", "answer": "Aura Farming" },
+            { "id": "memes-800", "points": 800, "hint": "Esse meme colocou um animal pixelado no espaço enquanto tocava uma música capaz de destruir lentamente sua sanidade mental", "answer": "Nyan Cat" },
+            { "id": "memes-1000", "points": 1000, "hint": "Esse meme brasileiro eternizou uma discussão tão dramática que parece cena deletada de novela das 7 com uma frase de fecho", "answer": "Acabou, Jéssica?" }
           ]
         },
         {
-          "id": "science",
-          "name": "Science",
+          "id": "friends",
+          "name": "Amigos",
           "cards": [
-            { "id": "science-200", "points": 200, "hint": "This gas is needed by humans to breathe.", "answer": "Oxygen" },
-            { "id": "science-400", "points": 400, "hint": "This part of a plant makes food using sunlight.", "answer": "Leaves" },
-            { "id": "science-600", "points": 600, "hint": "This is the chemical symbol for gold.", "answer": "Au" },
-            { "id": "science-800", "points": 800, "hint": "This scientist developed the theory of relativity.", "answer": "Albert Einstein" },
-            { "id": "science-1000", "points": 1000, "hint": "This subatomic particle has a negative electric charge.", "answer": "Electron" }
+            { "id": "friends-200", "points": 200, "hint": "A pessoa que que mais da ragebait no grupo", "answer": "Rogério" },
+            { "id": "friends-400", "points": 400, "hint": "O jogo que todo ano a gente joga só joga por uns 2 meses e depois só no próximo ano", "answer": "Minecraft" },
+            { "id": "friends-600", "points": 600, "hint": "A pessoa com mais hora de Fall Guys daqui", "answer": "Livia" },
+            { "id": "friends-800", "points": 800, "hint": "O jogo que mais casou raiva entre a gente", "answer": "Golf it" },
+            { "id": "friends-1000", "points": 1000, "hint": "O único jogo que fez a gente ligar a camêra e morrer de medo", "answer": "Layers of Fear" }
           ]
         },
         {
-          "id": "music",
-          "name": "Namorado",
+          "id": "anime",
+          "name": "Anime",
           "cards": [
-            { "id": "music-200", "points": 200, "hint": "A pessoa que eu mais amo e quero muito dar uns beijos", "answer": "Otavio" },
-            { "id": "music-400", "points": 400, "hint": "O local que te beijei pela primeira vez", "answer": "Meu quarto" },
-            { "id": "music-600", "points": 600, "hint": "O primeiro presente que te dei", "answer": "Orelhas de Gato" },
-            { "id": "music-800", "points": 800, "hint": "O presente que seu namorado mais chorou recebendo", "answer": "A musica" },
-            { "id": "music-1000", "points": 1000, "hint": "O que eu mais admiro em você fisicamente", "answer": "Teu olhar" }
+            { "id": "anime-200", "points": 200, "hint": "Um espião, uma assassina e uma criança telepata fingem ser uma família funcional", "answer": "Spy × Family" },
+            { "id": "anime-400", "points": 400, "hint": "Esse anime tem um ship com tanta fanfic yaoi que virou meme", "answer": "My Hero Academia" },
+            { "id": "anime-600", "points": 600, "hint": "Esse anime de garotas mágicas parece fofo… até destruir emocionalmente todo mundo no episódio 3", "answer": "Puella Magi Madoka Magica" },
+            { "id": "anime-800", "points": 800, "hint": "Esse anime slice of life ficou famoso pela abertura caótica e pela protagonista baixinha de cabelo azul", "answer": "Lucky Star" },
+            { "id": "anime-1000", "points": 1000, "hint": "O autor desse anime também criou um careca extremamente poderoso que derrota qualquer inimigo com um soco", "answer": "Mob Psycho 100" }
           ]
         }
       ]
@@ -69,58 +75,183 @@
       "multiplier": 2,
       "categories": [
         {
-          "id": "geography",
-          "name": "Geography",
+          "id": "songs",
+          "name": "Letras Traduzidas",
           "cards": [
-            { "id": "geography-400", "points": 400, "hint": "This is the largest ocean on Earth.", "answer": "The Pacific Ocean" },
-            { "id": "geography-800", "points": 800, "hint": "This country has the cities Kyoto, Osaka, and Tokyo.", "answer": "Japan" },
-            { "id": "geography-1200", "points": 1200, "hint": "This river is commonly considered the longest in the world.", "answer": "The Nile River" },
-            { "id": "geography-1600", "points": 1600, "hint": "This mountain range separates Europe and Asia.", "answer": "The Ural Mountains" },
-            { "id": "geography-2000", "points": 2000, "hint": "This landlocked country contains the ancient city of Timbuktu.", "answer": "Mali" }
+            {
+              "id": "songs-400",
+              "points": 400,
+              "hint": "Nós não somos estranhos para o amor. Você conhece as regras, e eu também",
+              "answer": "Never Gonna Give You Up"
+            },
+            {
+              "id": "songs-800",
+              "points": 800,
+              "hint": "Eu joguei um desejo no poço, não pergunte, eu nunca vou contar",
+              "answer": "Call Me Maybe"
+            },
+            {
+              "id": "songs-1200",
+              "points": 1200,
+              "hint": "Eu quero sua feiura, sua doença, seu toque horrível e seu amor tóxico.",
+              "answer": "Bad Romance"
+            },
+            {
+              "id": "songs-1600",
+              "points": 1600,
+              "hint": "Ela pegou meu dinheiro quando eu estava precisando e agora ela não é mais minha amiga",
+              "answer": "Gold Digger"
+            },
+            {
+              "id": "songs-2000",
+              "points": 2000,
+              "hint": "Hoje vai ser uma noite boa. Esta noite vai ser uma noite boa",
+              "answer": "I Gotta Feeling"
+            }
           ]
         },
         {
-          "id": "books",
-          "name": "Books",
+          "id": "quotes",
+          "name": "Quem Disse Isso?",
           "cards": [
-            { "id": "books-400", "points": 400, "hint": "This young wizard attends Hogwarts.", "answer": "Harry Potter" },
-            { "id": "books-800", "points": 800, "hint": "This novel begins with a hobbit receiving a mysterious ring.", "answer": "The Fellowship of the Ring" },
-            { "id": "books-1200", "points": 1200, "hint": "This dystopian novel features Big Brother.", "answer": "1984" },
-            { "id": "books-1600", "points": 1600, "hint": "This author wrote Pride and Prejudice.", "answer": "Jane Austen" },
-            { "id": "books-2000", "points": 2000, "hint": "This Cervantes character attacks windmills.", "answer": "Don Quixote" }
+            {
+              "id": "quotes-400",
+              "points": 400,
+              "hint": "“Eu voluntariamente me ofereço como tributo!”",
+              "answer": "Katniss Everdeen"
+            },
+            {
+              "id": "quotes-800",
+              "points": 800,
+              "hint": "“Por que tão sério?”",
+              "answer": "Coringa"
+            },
+            {
+              "id": "quotes-1200",
+              "points": 1200,
+              "hint": "“Eu sou rica!”",
+              "answer": "Nazaré Tedesco"
+            },
+            {
+              "id": "quotes-1600",
+              "points": 1600,
+              "hint": "Pão faz você engordar?",
+              "answer": "Scott Pilgrim"
+            },
+            {
+              "id": "quotes-2000",
+              "points": 2000,
+              "hint": "Aqui está o Johnny!",
+              "answer": "O Iluminado"
+            }
           ]
         },
         {
-          "id": "sports",
-          "name": "Sports",
+          "id": "banned",
+          "name": "Episódio Banido",
           "cards": [
-            { "id": "sports-400", "points": 400, "hint": "This sport uses a puck and ice skates.", "answer": "Hockey" },
-            { "id": "sports-800", "points": 800, "hint": "This tournament awards a green jacket.", "answer": "The Masters" },
-            { "id": "sports-1200", "points": 1200, "hint": "This country hosted the 2016 Summer Olympics.", "answer": "Brazil" },
-            { "id": "sports-1600", "points": 1600, "hint": "This boxing legend was born Cassius Clay.", "answer": "Muhammad Ali" },
-            { "id": "sports-2000", "points": 2000, "hint": "This term means three goals by one player in a game.", "answer": "Hat trick" }
+            {
+              "id": "banned-400",
+              "points": 400,
+              "hint": "Esse anime teve episódios censurados em vários países porque o velho tarado da série simplesmente NÃO conseguia passar cinco minutos sem transformar treino de artes marciais em processo judicial",
+              "answer": "Dragon Ball"
+            },
+            {
+              "id": "banned-800",
+              "points": 800,
+              "hint": "Esse desenho teve um episódio banido após causar ataques epilépticos em centenas de crianças",
+              "answer": "Pokémon"
+            },
+            {
+              "id": "banned-1200",
+              "points": 1200,
+              "hint": "Esse desenho teve um episódio censurado porque mostrava o rosto do Osama bin Laden e zuou com ele",
+              "answer": "South Park"
+            },
+            {
+              "id": "banned-1600",
+              "points": 1600,
+              "hint": "Esse desenho infantil teve um episódio censurado porque os personagens viajavam para o futuro e encontravam versões literalmente mortas delas mesmos",
+              "answer": "As Meninas Superpoderosas"
+            },
+            {
+              "id": "banned-2000",
+              "points": 2000,
+              "hint": "Esse desenho teve um episódio tão perturbador envolvendo suicídio, olhos sangrando e imagens amaldiçoadas que virou uma creepypasta famosa na internet",
+              "answer": "Bob Esponja"
+            }
           ]
         },
         {
-          "id": "food",
-          "name": "Food",
+          "id": "celebs",
+          "name": "Drama das Celebridades",
           "cards": [
-            { "id": "food-400", "points": 400, "hint": "This fruit keeps doctors away, according to a saying.", "answer": "Apple" },
-            { "id": "food-800", "points": 800, "hint": "This Italian dish is made from sheets of pasta, sauce, and cheese.", "answer": "Lasagna" },
-            { "id": "food-1200", "points": 1200, "hint": "This spice gives yellow color to many curries.", "answer": "Turmeric" },
-            { "id": "food-1600", "points": 1600, "hint": "This Japanese dish is vinegared rice often served with raw fish.", "answer": "Sushi" },
-            { "id": "food-2000", "points": 2000, "hint": "This French mother sauce is made from butter, flour, and milk.", "answer": "Bechamel" }
+            {
+              "id": "celebs-400",
+              "points": 400,
+              "hint": "Essa cantora ficou famosa por supostamente escrever músicas inteiras sobre os ex-namorados",
+              "answer": "Taylor Swift"
+            },
+            {
+              "id": "celebs-800",
+              "points": 800,
+              "hint": "Esse ator deu um tapa AO VIVO no Oscar e criou um dos momentos mais desconfortáveis da televisão moderna",
+              "answer": "Will Smith"
+            },
+            {
+              "id": "celebs-1200",
+              "points": 1200,
+              "hint": "Essa ator participou do julgamento mais acompanhado da internet envolvendo um relacionamento extremamente tóxico e fezes",
+              "answer": "Johnny Depp"
+            },
+            {
+              "id": "celebs-1600",
+              "points": 1600,
+              "hint": "Esse artista conseguiu ser banido de marcas bilionárias, causar caos no Twitter e ainda aparecer na internet vestido como personagem secreto de RPG apocalíptico ao lado da esposa praticamente invisível",
+              "answer": "Kanye West"
+            },
+            {
+              "id": "celebs-2000",
+              "points": 2000,
+              "hint": "Essa cantora entrou em colapso público nos anos 2000, atacou paparazzi com um guarda-chuva e virou um dos maiores símbolos da cultura pop da época",
+              "answer": "Britney Spears"
+            }
           ]
         },
         {
-          "id": "technology",
-          "name": "Technology",
+          "id": "friends2",
+          "name": "Amigos 2",
           "cards": [
-            { "id": "technology-400", "points": 400, "hint": "This device lets a computer connect to Wi-Fi.", "answer": "Wireless adapter" },
-            { "id": "technology-800", "points": 800, "hint": "This language is used with HTML and CSS to make web pages interactive.", "answer": "JavaScript" },
-            { "id": "technology-1200", "points": 1200, "hint": "This company created the iPhone.", "answer": "Apple" },
-            { "id": "technology-1600", "points": 1600, "hint": "This term describes storing and accessing data over the internet.", "answer": "Cloud computing" },
-            { "id": "technology-2000", "points": 2000, "hint": "This number system uses only 0 and 1.", "answer": "Binary" }
+            {
+              "id": "friends2-400",
+              "points": 400,
+              "hint": "A palavra mais feia que o Rogério ama falar",
+              "answer": "FEZES"
+            },
+            {
+              "id": "friends2-800",
+              "points": 800,
+              "hint": "Pelo o que a Kiruna fica mais um tempinho mesmo sendo chamada já 5 vezes pra dormir",
+              "answer": "Clipes/Unsual Videos"
+            },
+            {
+              "id": "friends2-1200",
+              "points": 1200,
+              "hint": "O jogo que a gente sempre fala que vai jogar e acabamos nunca planejando de jogar",
+              "answer": "RPG"
+            },
+            {
+              "id": "friends2-1600",
+              "points": 1600,
+              "hint": "O jogo brasileiro que começou como meme entre a gente mas virou um vício coletivo temporário",
+              "answer": "Irmão Grande & Brasileiro"
+            },
+            {
+              "id": "friends2-2000",
+              "points": 2000,
+              "hint": "Um ninja que aparece apenas quando necessário, ou ao ouvir um chamado familiar, onde carrega seus fardos e limpa tudo pela frente",
+              "answer": "Zé"
+            }
           ]
         }
       ]

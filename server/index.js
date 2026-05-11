@@ -12,7 +12,7 @@ const stateDir = process.env.STATE_DIR || join(rootDir, "state");
 const statePath = join(stateDir, "game-state.json");
 const logPath = join(stateDir, "events.log");
 const gameContent = JSON.parse(readFileSync(contentPath, "utf8"));
-const appVersion = "sync-state-v3";
+const appVersion = "sync-state-v4-final";
 const instanceId = crypto.randomUUID();
 
 const app = express();
@@ -35,6 +35,10 @@ function summarizeState(nextState = state) {
     activeCardId: nextState.activeCardId,
     answerVisible: nextState.answerVisible,
     buzzedPlayerId: nextState.buzzedPlayerId,
+    finalActive: Boolean(nextState.final?.active),
+    finalRoundId: nextState.final?.roundId || null,
+    finalWagerCount: Object.keys(nextState.final?.wagers || {}).length,
+    finalScored: Boolean(nextState.final?.scored),
     usedCardCount: nextState.usedCardIds.length,
     revision: nextState.revision || 0
   };
@@ -79,12 +83,32 @@ function createInitialState(savedState = {}) {
     answerVisible: Boolean(savedState.answerVisible),
     buzzedPlayerId: savedState.buzzedPlayerId || null,
     usedCardIds: Array.isArray(savedState.usedCardIds) ? savedState.usedCardIds : [],
+    final: createFinalState(savedState.final),
     revision: Number(savedState.revision) || 0
   };
   return normalizeState(nextState);
 }
 
 const state = createInitialState(readSavedState());
+
+function createFinalState(savedFinal = {}) {
+  return {
+    active: Boolean(savedFinal.active),
+    roundId: savedFinal.roundId || null,
+    clueVisible: Boolean(savedFinal.clueVisible),
+    answerVisible: Boolean(savedFinal.answerVisible),
+    wagers: savedFinal.wagers && typeof savedFinal.wagers === "object" ? savedFinal.wagers : {},
+    results: savedFinal.results && typeof savedFinal.results === "object" ? savedFinal.results : {},
+    scored: Boolean(savedFinal.scored)
+  };
+}
+
+function getFinalClue() {
+  if (Array.isArray(gameContent.finalJeopardy)) {
+    return gameContent.finalJeopardy[0] || null;
+  }
+  return gameContent.finalJeopardy || null;
+}
 
 function normalizeState(nextState = state) {
   const roundExists = gameContent.rounds.some((round) => round.id === nextState.activeRoundId);
@@ -107,6 +131,17 @@ function normalizeState(nextState = state) {
   }
 
   nextState.usedCardIds = [...new Set(nextState.usedCardIds.filter((cardId) => getCardFromContent(cardId)))];
+  nextState.final = createFinalState(nextState.final);
+  if (nextState.final.active && !getFinalClue()) {
+    nextState.final = createFinalState();
+  }
+
+  nextState.final.wagers = Object.fromEntries(
+    Object.entries(nextState.final.wagers).filter(([playerId]) => nextState.players.some((player) => player.id === playerId))
+  );
+  nextState.final.results = Object.fromEntries(
+    Object.entries(nextState.final.results).filter(([playerId]) => nextState.players.some((player) => player.id === playerId))
+  );
   return nextState;
 }
 
@@ -127,6 +162,7 @@ function resetToNewGame({ keepPlayers }) {
   state.answerVisible = false;
   state.buzzedPlayerId = null;
   state.usedCardIds = [];
+  state.final = createFinalState();
 }
 
 function publicState() {
@@ -136,6 +172,7 @@ function publicState() {
     appVersion,
     instanceId,
     serverTime: new Date().toISOString(),
+    finalClue: state.final.active ? getFinalClue() : null,
     players: state.players.map((player) => ({
       id: player.id,
       name: player.name,
@@ -242,6 +279,7 @@ function runAction(type, payload = {}) {
       state.activeCardId = null;
       state.answerVisible = false;
       state.buzzedPlayerId = null;
+      state.final = createFinalState();
       changed = true;
       break;
     }
@@ -360,6 +398,104 @@ function runAction(type, payload = {}) {
     }
     case "clear-room": {
       resetToNewGame({ keepPlayers: false });
+      changed = true;
+      break;
+    }
+    case "start-final": {
+      if (!getFinalClue()) {
+        ignoredReason = "final-not-found";
+        break;
+      }
+      state.activeCardId = null;
+      state.answerVisible = false;
+      state.buzzedPlayerId = null;
+      state.final = createFinalState({ active: true });
+      changed = true;
+      break;
+    }
+    case "cancel-final": {
+      state.final = createFinalState();
+      changed = true;
+      break;
+    }
+    case "submit-final-wager": {
+      const player = state.players.find((item) => item.id === payload.playerId);
+      if (!player) {
+        ignoredReason = "player-not-found";
+        break;
+      }
+      if (!state.final.active || state.final.clueVisible) {
+        ignoredReason = "final-not-accepting-wagers";
+        break;
+      }
+      const maxWager = Math.max(0, player.score);
+      const wager = Math.floor(Number(payload.wager));
+      if (Number.isNaN(wager) || wager < 0 || wager > maxWager) {
+        ignoredReason = "invalid-wager";
+        break;
+      }
+      state.final.wagers[player.id] = wager;
+      player.connected = true;
+      changed = true;
+      break;
+    }
+    case "show-final-clue": {
+      if (!state.final.active) {
+        ignoredReason = "final-not-active";
+        break;
+      }
+      const allWagersIn = state.players.length > 0 && state.players.every((player) => Object.hasOwn(state.final.wagers, player.id));
+      if (!allWagersIn) {
+        ignoredReason = "waiting-for-wagers";
+        break;
+      }
+      state.final.clueVisible = true;
+      changed = true;
+      break;
+    }
+    case "show-final-answer": {
+      if (!state.final.active || !state.final.clueVisible) {
+        ignoredReason = "final-clue-not-visible";
+        break;
+      }
+      state.final.answerVisible = true;
+      changed = true;
+      break;
+    }
+    case "set-final-result": {
+      const player = state.players.find((item) => item.id === payload.playerId);
+      if (!player) {
+        ignoredReason = "player-not-found";
+        break;
+      }
+      if (!state.final.active || !state.final.clueVisible || state.final.scored) {
+        ignoredReason = "final-not-scoring";
+        break;
+      }
+      state.final.results[player.id] = Boolean(payload.correct);
+      changed = true;
+      break;
+    }
+    case "score-final": {
+      if (!state.final.active || !state.final.clueVisible || state.final.scored) {
+        ignoredReason = "final-not-ready";
+        break;
+      }
+      const allWagersIn = state.players.length > 0 && state.players.every((player) => Object.hasOwn(state.final.wagers, player.id));
+      if (!allWagersIn) {
+        ignoredReason = "waiting-for-wagers";
+        break;
+      }
+      state.players = state.players.map((player) => {
+        const wager = Number(state.final.wagers[player.id]) || 0;
+        const correct = Boolean(state.final.results[player.id]);
+        return {
+          ...player,
+          score: correct ? player.score + wager : player.score - wager
+        };
+      });
+      state.final.scored = true;
+      state.final.answerVisible = true;
       changed = true;
       break;
     }

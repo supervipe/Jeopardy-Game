@@ -6,7 +6,9 @@ import "./styles.css";
 function getClientId() {
   const existing = localStorage.getItem("gayme-client-id");
   if (existing) return existing;
-  const nextClientId = crypto.randomUUID();
+  const randomPart = Math.random().toString(36).slice(2);
+  const timePart = Date.now().toString(36);
+  const nextClientId = globalThis.crypto?.randomUUID?.() || `client-${timePart}-${randomPart}`;
   localStorage.setItem("gayme-client-id", nextClientId);
   return nextClientId;
 }
@@ -140,13 +142,31 @@ function App() {
 
   if (path.startsWith("/admin")) return <AdminPage gameState={gameState} connected={connected} />;
   if (path.startsWith("/player")) return <PlayerPage gameState={gameState} connected={connected} />;
-  return <DisplayPage gameState={gameState} connected={connected} />;
+  return <LandingPage gameState={gameState} connected={connected} />;
 }
 
 function Loading() {
   return (
     <main className="app-shell centered">
       <div className="loading-mark">GS</div>
+    </main>
+  );
+}
+
+function LandingPage({ gameState, connected }) {
+  return (
+    <main className="landing-shell">
+      <section className="landing-panel">
+        <LogoMark />
+        <div className="landing-actions">
+          <a className="landing-choice" href="/admin">Admin</a>
+          <a className="landing-choice yellow-choice" href="/player">Player</a>
+        </div>
+        <div className="landing-status">
+          <span className={`connection-pill ${connected ? "online" : "polling"}`}>{connected ? "Synced" : "Offline"}</span>
+          <span>{gameState.players.length} players</span>
+        </div>
+      </section>
     </main>
   );
 }
@@ -171,7 +191,9 @@ function AdminPage({ gameState, connected }) {
   return (
     <main className="app-shell admin-shell">
       <TopBar gameState={gameState} isAdmin connected={connected} />
-      {activeCard ? (
+      {gameState.final.active ? (
+        <FinalJeopardyAdmin gameState={gameState} />
+      ) : activeCard ? (
         <ClueStage gameState={gameState} card={activeCard} isAdmin />
       ) : (
         <Board gameState={gameState} onCardSelect={(card) => sendAction("select-card", { cardId: card.id })} />
@@ -245,16 +267,22 @@ function PlayerPage({ gameState, connected }) {
   return (
     <main className="app-shell player-shell">
       <TopBar gameState={gameState} connected={connected} />
-      {activeCard ? <ClueStage gameState={gameState} card={activeCard} isAdmin={false} /> : <Board gameState={gameState} readOnly />}
-      <section className="buzzer-panel">
-        <button
-          className={`buzzer-button ${gameState.buzzedPlayerId === player.id ? "is-active" : ""}`}
-          disabled={Boolean(gameState.buzzedPlayerId)}
-          onClick={() => sendAction("buzz", { playerId: player.id })}
-        >
-          {gameState.buzzedPlayerId === player.id ? "You buzzed first" : gameState.buzzedPlayerId ? `${buzzedPlayer?.name || "Someone"} buzzed` : "Buzz In"}
-        </button>
-      </section>
+      {gameState.final.active ? (
+        <FinalJeopardyPlayer gameState={gameState} player={player} />
+      ) : (
+        <>
+          {activeCard ? <ClueStage gameState={gameState} card={activeCard} isAdmin={false} /> : <Board gameState={gameState} readOnly />}
+          <section className="buzzer-panel">
+            <button
+              className={`buzzer-button ${gameState.buzzedPlayerId === player.id ? "is-active" : ""}`}
+              disabled={Boolean(gameState.buzzedPlayerId)}
+              onClick={() => sendAction("buzz", { playerId: player.id })}
+            >
+              {gameState.buzzedPlayerId === player.id ? "You buzzed first" : gameState.buzzedPlayerId ? `${buzzedPlayer?.name || "Someone"} buzzed` : "Buzz In"}
+            </button>
+          </section>
+        </>
+      )}
       <ScoreStrip gameState={gameState} currentPlayerId={player.id} />
     </main>
   );
@@ -262,6 +290,7 @@ function PlayerPage({ gameState, connected }) {
 
 function TopBar({ gameState, isAdmin = false, connected = false }) {
   const activeRound = getActiveRound(gameState);
+  const visibleRounds = isAdmin ? gameState.content.rounds : [activeRound];
   return (
     <header className="top-bar">
       <a className="brand" href="/">
@@ -269,7 +298,7 @@ function TopBar({ gameState, isAdmin = false, connected = false }) {
         <strong>{gameState.content.title}</strong>
       </a>
       <div className="round-tabs" role="tablist" aria-label="Rounds">
-        {gameState.content.rounds.map((round) => (
+        {visibleRounds.map((round) => (
           <button
             key={round.id}
             className={round.id === activeRound.id ? "active" : ""}
@@ -279,12 +308,19 @@ function TopBar({ gameState, isAdmin = false, connected = false }) {
             {round.name}
           </button>
         ))}
+        {(isAdmin || gameState.final.active) && (
+          <button
+            className={gameState.final.active ? "active" : ""}
+            onClick={() => isAdmin && sendAction("start-final")}
+            disabled={!isAdmin}
+          >
+            Final Jeopardy
+          </button>
+        )}
       </div>
       <nav className="page-links">
         <span className={`connection-pill ${connected ? "online" : "polling"}`}>{connected ? "Synced" : "Offline"}</span>
         <span className="version-pill">{gameState.appVersion || "old-sync"}</span>
-        <a href="/admin">Admin</a>
-        <a href="/player">Player</a>
       </nav>
     </header>
   );
@@ -352,6 +388,131 @@ function ClueStage({ gameState, card, isAdmin }) {
           </button>
         </div>
       ) : null}
+    </section>
+  );
+}
+
+function FinalJeopardyAdmin({ gameState }) {
+  const finalClue = gameState.finalClue;
+  const finalStarted = gameState.final.active;
+  const allWagersIn = gameState.players.length > 0 && gameState.players.every((player) => Object.hasOwn(gameState.final.wagers, player.id));
+
+  if (!finalStarted || !finalClue) {
+    return null;
+  }
+
+  return (
+    <section className="final-stage">
+      <div className="final-card">
+        <span>{finalClue.name || "Final Jeopardy"}</span>
+        <strong>{finalClue.category}</strong>
+        <p>{gameState.final.clueVisible ? finalClue.hint : "Final Jeopardy"}</p>
+        {gameState.final.answerVisible ? <em>{finalClue.answer}</em> : null}
+      </div>
+      <div className="final-admin-grid">
+        {gameState.players.map((player) => {
+          const wager = gameState.final.wagers[player.id];
+          const hasWager = Object.hasOwn(gameState.final.wagers, player.id);
+          const correct = gameState.final.results[player.id] === true;
+          const wrong = gameState.final.results[player.id] === false;
+          return (
+            <div key={player.id} className="final-player-row">
+              <div>
+                <strong>{player.name}</strong>
+                <span>{player.score} pts</span>
+              </div>
+              <b>{hasWager ? `${wager} wagered` : "Waiting"}</b>
+              <div className="final-result-tools">
+                <button className={correct ? "selected" : ""} disabled={!gameState.final.clueVisible || gameState.final.scored} onClick={() => sendAction("set-final-result", { playerId: player.id, correct: true })}>
+                  Correct
+                </button>
+                <button className={wrong ? "selected" : ""} disabled={!gameState.final.clueVisible || gameState.final.scored} onClick={() => sendAction("set-final-result", { playerId: player.id, correct: false })}>
+                  Wrong
+                </button>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      <div className="stage-controls">
+        <button disabled={!allWagersIn || gameState.final.clueVisible} onClick={() => sendAction("show-final-clue")}>
+          <Eye size={18} />
+          Show Hint
+        </button>
+        <button disabled={!gameState.final.clueVisible} onClick={() => sendAction("show-final-answer")}>
+          <EyeOff size={18} />
+          Show Answer
+        </button>
+        <button className="yellow-action" disabled={!gameState.final.clueVisible || gameState.final.scored} onClick={() => sendAction("score-final")}>
+          <Check size={18} />
+          Apply Final Scores
+        </button>
+        <button onClick={() => sendAction("cancel-final")}>
+          <ChevronLeft size={18} />
+          Back to Board
+        </button>
+      </div>
+    </section>
+  );
+}
+
+function FinalJeopardyPlayer({ gameState, player }) {
+  const finalClue = gameState.finalClue;
+  const maxWager = Math.max(0, player.score);
+  const existingWager = gameState.final.wagers[player.id];
+  const [wager, setWager] = useState(existingWager ?? 0);
+
+  useEffect(() => {
+    setWager(existingWager ?? 0);
+  }, [existingWager]);
+
+  if (!finalClue) return null;
+
+  function submitWager(event) {
+    event.preventDefault();
+    sendAction("submit-final-wager", { playerId: player.id, wager });
+  }
+
+  if (!gameState.final.clueVisible) {
+    return (
+      <section className="final-stage">
+        <div className="final-card">
+          <span>{finalClue.name || "Final Jeopardy"}</span>
+          <strong>{finalClue.category}</strong>
+          <p>Final Jeopardy</p>
+        </div>
+        <form className="wager-form" onSubmit={submitWager}>
+          <label htmlFor="final-wager">Your wager</label>
+          <input
+            id="final-wager"
+            type="number"
+            min="0"
+            max={maxWager}
+            value={wager}
+            onChange={(event) => setWager(event.target.value)}
+            disabled={Object.hasOwn(gameState.final.wagers, player.id)}
+          />
+          <span>Available: {maxWager}</span>
+          <button className="primary-action" type="submit" disabled={Object.hasOwn(gameState.final.wagers, player.id)}>
+            {Object.hasOwn(gameState.final.wagers, player.id) ? "Wager Locked" : "Confirm Wager"}
+          </button>
+        </form>
+      </section>
+    );
+  }
+
+  return (
+    <section className="final-stage">
+      <div className="final-card">
+        <span>{finalClue.name || "Final Jeopardy"}</span>
+        <strong>{finalClue.category}</strong>
+        <p>{finalClue.hint}</p>
+        {gameState.final.answerVisible ? <em>{finalClue.answer}</em> : null}
+      </div>
+      <div className="final-player-status">
+        <strong>Your wager: {existingWager ?? 0}</strong>
+        {gameState.final.scored ? <span>Final scores applied</span> : <span>Waiting for admin scoring</span>}
+      </div>
     </section>
   );
 }
